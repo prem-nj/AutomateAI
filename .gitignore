@@ -1,0 +1,10 @@
+# Environment variables
+.env
+.env.*
+
+# Google Cloud credentials
+Backend/serviceAccountKey.json
+serviceAccountKey.json
+
+# Dependencies
+node_modules/
