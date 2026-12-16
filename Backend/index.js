@@ -3,7 +3,7 @@ import dotenv from "dotenv";
 import cors from "cors"
 import connectDb from "./config/db.js";
 import cookieParser from "cookie-parser";
-import authRouter from "./routes/auth.route.js";
+import authRouter from "./routes/auth.routes.js";
 import agentRouter from "./routes/agent.routes.js";
 import paymentRouter from "./routes/payment.route.js";
 import integrationRouter from "./routes/integration.routes.js"
