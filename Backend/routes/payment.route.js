@@ -2,9 +2,8 @@
 import razorpay from "../config/razorpay.js";
 
 import crypto from "crypto";
-import Payment from "../models/payment.model.js";
 import User from "../models/user.model.js";
-
+import Payment from "../models/Payments.model.js";
 
 const Plans = {
   pro: {
