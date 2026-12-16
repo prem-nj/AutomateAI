@@ -6,7 +6,7 @@ import cookieParser from "cookie-parser";
 import authRouter from "./routes/auth.routes.js";
 import agentRouter from "./routes/agent.routes.js";
 import paymentRouter from "./routes/payment.route.js";
-import integrationRouter from "./routes/integration.routes.js"
+import integrationRouter from "./routes/integration.route.js"
 
 
 
