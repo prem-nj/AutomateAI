@@ -557,16 +557,8 @@ export default function Home() {
                           className="mb-3 max-h-64 rounded-lg object-contain"
                         />
                       )}
-                      
-                      {message.role !== "user" ? (
-  <div className="chat-markdown">
-    <ReactMarkdown remarkPlugins={[remarkGfm]} components={mdComponents}>
-      {normalizeAssistantReply(message.content)}
-    </ReactMarkdown>
-  </div>
-) : (
-  <p className="whitespace-pre-wrap">{message.content}</p>
-)}
+
+ 
 
                       {message.role === "assistant" ? (
                         <div className="chat-markdown">
