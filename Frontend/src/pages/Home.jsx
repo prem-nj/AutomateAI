@@ -42,6 +42,7 @@ function getInterrupt(response) {
 }
 
 
+
 // function normalizeAssistantReply(reply) {
 //   if (reply == null) return "";
 
@@ -50,19 +51,22 @@ function getInterrupt(response) {
 //       ? reply
 //       : JSON.stringify(reply, null, 2);
 
-//   // Remove an outer Markdown code fence if the entire
-//   // response has accidentally been wrapped in one.
 //   content = content.trim();
 
+//   // Remove outer Markdown code fences.
 //   content = content.replace(
-//     /^```(?:markdown|md)\s*\n([\s\S]*?)\n```$/i,
+//     /^```(?:markdown|md)?\s*\n([\s\S]*?)\n```\s*$/i,
 //     "$1"
 //   );
 
+//   // Decode common escaped Markdown characters.
+//   content = content
+//     .replace(/\\\*/g, "*")
+//     .replace(/\\_/g, "_")
+//     .replace(/\\`/g, "`");
+
 //   return content;
 // }
-
-
 function normalizeAssistantReply(reply) {
   if (reply == null) return "";
 
@@ -73,21 +77,20 @@ function normalizeAssistantReply(reply) {
 
   content = content.trim();
 
-  // Remove outer Markdown code fences.
+  // Remove Markdown code fences around the entire response
   content = content.replace(
-    /^```(?:markdown|md)?\s*\n([\s\S]*?)\n```\s*$/i,
+    /^```(?:markdown|md|text)?\s*\n([\s\S]*?)\n```\s*$/i,
     "$1"
   );
 
-  // Decode common escaped Markdown characters.
-  content = content
-    .replace(/\\\*/g, "*")
-    .replace(/\\_/g, "_")
-    .replace(/\\`/g, "`");
+  // Unescape Markdown special characters
+  content = content.replace(
+    /\\([\\`*_{}\[\]()#+\-.!|>])/g,
+    "$1"
+  );
 
   return content;
 }
-
 
 
 export default function Home() {
@@ -591,7 +594,7 @@ console.log(currentUser)
         />
       )}
 
-      {message.role === "assistant" ? (
+      {/* {message.role === "assistant" ? (
         <div className="chat-markdown">
           <ReactMarkdown remarkPlugins={[remarkGfm]}>
             {String(message.content ?? "")}
@@ -601,7 +604,19 @@ console.log(currentUser)
         <p className="whitespace-pre-wrap">
           {message.content}
         </p>
-      )}
+      )} */}
+
+      {message.role === "assistant" ? (
+  <div className="chat-markdown">
+    <ReactMarkdown remarkPlugins={[remarkGfm]}>
+      {normalizeAssistantReply(message.content)}
+    </ReactMarkdown>
+  </div>
+) : (
+  <p className="whitespace-pre-wrap">
+    {message.content}
+  </p>
+)}
     </div>
   </div>
 ))}
