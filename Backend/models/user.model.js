@@ -22,7 +22,14 @@ const userSchema = new mongoose.Schema({
     type: String,
     default:""
     }
-}, { timestamps: true })
+},
+// Initial free credits for new users
+  credits: {
+    type: Number,
+    default: 100,
+    min: 0
+  },                                       
+{ timestamps: true })
 
 
 const User = mongoose.model("User", userSchema);
