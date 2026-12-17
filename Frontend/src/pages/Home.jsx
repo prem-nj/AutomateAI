@@ -41,57 +41,39 @@ function getInterrupt(response) {
   return item?.value ?? item;
 }
 
-
-
-// function normalizeAssistantReply(reply) {
-//   if (reply == null) return "";
-
-//   let content =
-//     typeof reply === "string"
-//       ? reply
-//       : JSON.stringify(reply, null, 2);
-
-//   content = content.trim();
-
-//   // Remove outer Markdown code fences.
-//   content = content.replace(
-//     /^```(?:markdown|md)?\s*\n([\s\S]*?)\n```\s*$/i,
-//     "$1"
-//   );
-
-//   // Decode common escaped Markdown characters.
-//   content = content
-//     .replace(/\\\*/g, "*")
-//     .replace(/\\_/g, "_")
-//     .replace(/\\`/g, "`");
-
-//   return content;
-// }
 function normalizeAssistantReply(reply) {
   if (reply == null) return "";
 
-  let content =
+  const content =
     typeof reply === "string"
       ? reply
+      : Array.isArray(reply)
+      ? reply.map((p) => p?.text ?? "").join("")
       : JSON.stringify(reply, null, 2);
 
-  content = content.trim();
-
-  // Remove Markdown code fences around the entire response
-  content = content.replace(
-    /^```(?:markdown|md|text)?\s*\n([\s\S]*?)\n```\s*$/i,
-    "$1"
-  );
-
-  // Unescape Markdown special characters
-  content = content.replace(
-    /\\([\\`*_{}\[\]()#+\-.!|>])/g,
-    "$1"
-  );
-
-  return content;
+  return content
+    .replace(/\r\n/g, "\n")
+    .replace(/\\n/g, "\n")
+    .replace(/[\u00A0\u2009\u202F]/g, " ")
+    .trim()
+    .replace(/^```(?:markdown|md|text)?\s*\n([\s\S]*?)\n```\s*$/i, "$1")
+    .replace(/\\([\\`*_{}\[\]()#+\-.!|>])/g, "$1");
 }
 
+const mdComponents = {
+  p: (props) => <p className="mb-3 last:mb-0" {...props} />,
+  ul: (props) => <ul className="mb-3 list-disc space-y-2 pl-5" {...props} />,
+  ol: (props) => <ol className="mb-3 list-decimal space-y-2 pl-5" {...props} />,
+  li: (props) => <li className="pl-1" {...props} />,
+  strong: (props) => <strong className="font-semibold text-white" {...props} />,
+  em: (props) => <em className="italic text-zinc-300" {...props} />,
+  a: (props) => <a className="text-blue-300 underline" target="_blank" rel="noreferrer" {...props} />,
+  code: (props) => <code className="rounded bg-white/10 px-1.5 py-0.5 text-[13px]" {...props} />,
+  pre: (props) => <pre className="mb-3 overflow-x-auto rounded-lg bg-black/30 p-3" {...props} />,
+  h1: (props) => <h1 className="mb-2 text-lg font-semibold" {...props} />,
+  h2: (props) => <h2 className="mb-2 text-base font-semibold" {...props} />,
+  h3: (props) => <h3 className="mb-2 text-sm font-semibold" {...props} />,
+};
 
 export default function Home() {
   const navigate = useNavigate();
@@ -312,8 +294,7 @@ export default function Home() {
         image = await uploadImageToCloudinary();
       }
 
-      // Attach the public image URL and description to the message so the agent/MCP tool
-      // can use the actual Cloudinary URL. The URL alone does not describe image contents.
+      // Attach the public image URL and description so the agent/MCP tool can use it.
       let message = userPrompt || "Publish this image to my Instagram account.";
       if (image?.secure_url) {
         message += `\n\nImage URL: ${image.secure_url}`;
@@ -349,7 +330,7 @@ export default function Home() {
 
       setMessages((previous) => [...previous, {
         role: "assistant",
-        content: normalizeAssistantReply(response?.reply ?? response?.message ?? "Done."),
+        content: response?.reply ?? response?.message ?? "Done.",
       }]);
       clearSelectedImage();
     } catch (error) {
@@ -362,9 +343,8 @@ export default function Home() {
       setChatLoading(false);
     }
   };
-console.log(currentUser)
-  // Uses the existing resume/approval endpoint for email, calendar and Instagram interrupts.
-  // Backend must resume the same LangGraph thread with Command({ resume: { approved } }).
+
+  // Resumes the same LangGraph thread with Command({ resume: { approved } }).
   const handleApproval = async (approved) => {
     if (!pendingApproval || approvalLoading) return;
     if (!pendingApproval.agentId || !pendingApproval.threadId) {
@@ -395,14 +375,13 @@ console.log(currentUser)
       setPendingApproval(null);
       setMessages((previous) => [...previous, {
         role: "assistant",
-        content: normalizeAssistantReply(
+        content:
           response?.reply ||
           (approved
             ? pendingApproval.type === "instagram"
               ? "Instagram publish workflow resumed. Verify the publish result above."
               : "Approval process complete. Verify the action status."
-            : "Action reject kar di gayi hai.")
-        ),
+            : "Action reject kar di gayi hai."),
       }]);
     } catch (error) {
       setChatError(
@@ -498,14 +477,14 @@ console.log(currentUser)
                 <DropdownMenuSeparator className={menuSeparator} />
                 <DropdownMenuItem asChild className={menuItem}><Link to="/agents/new" className="flex items-center gap-2.5 py-2.5"><Plus size={16} />Create new agent</Link></DropdownMenuItem>
                 <DropdownMenuSeparator className={menuSeparator} />
-                <DropdownMenuItem  className={`gap-2.5 py-2.5  ${menuItem}`}><Link to="/integrations" className="flex items-center gap-2.5 py-2.5"><Settings size={16} />Integrations </Link></DropdownMenuItem>
+                <DropdownMenuItem asChild className={menuItem}><Link to="/integrations" className="flex items-center gap-2.5 py-2.5"><Settings size={16} />Integrations</Link></DropdownMenuItem>
                 <DropdownMenuSeparator className={menuSeparator} />
-<DropdownMenuItem asChild className={menuItem}>
-  <Link to="/pricing" className="flex items-center gap-2.5 py-2.5">
-    <Coins size={16} />
-    Pricing
-  </Link>
-</DropdownMenuItem>
+                <DropdownMenuItem asChild className={menuItem}>
+                  <Link to="/pricing" className="flex items-center gap-2.5 py-2.5">
+                    <Coins size={16} />
+                    Pricing
+                  </Link>
+                </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
             <DropdownMenu>
@@ -516,24 +495,20 @@ console.log(currentUser)
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className={`w-64 ${menuContent}`}>
                 <DropdownMenuItem asChild className={`${menuItem} cursor-pointer`}>
-  <Link
-    to="/pricing"
-    className="flex items-center justify-between gap-3 py-2.5"
-  >
-    <span className="flex items-center gap-2.5">
-      <Coins size={16} className="text-violet-300" />
-      <span className="text-sm">Credits</span>
-    </span>
- 
-    <span className="flex items-center gap-2">
-      <span className="rounded-full bg-white/10 px-2.5 py-0.5 text-xs font-medium text-white">
-        {Number(currentUser?.credits ?? 0).toLocaleString("en-IN")}
-      </span>
-      <span className="text-[11px] text-zinc-500">Buy more</span>
-    </span>
-  </Link>
-</DropdownMenuItem>
-<DropdownMenuSeparator className={menuSeparator} />
+                  <Link to="/pricing" className="flex items-center justify-between gap-3 py-2.5">
+                    <span className="flex items-center gap-2.5">
+                      <Coins size={16} className="text-violet-300" />
+                      <span className="text-sm">Credits</span>
+                    </span>
+                    <span className="flex items-center gap-2">
+                      <span className="rounded-full bg-white/10 px-2.5 py-0.5 text-xs font-medium text-white">
+                        {Number(currentUser?.credits ?? 0).toLocaleString("en-IN")}
+                      </span>
+                      <span className="text-[11px] text-zinc-500">Buy more</span>
+                    </span>
+                  </Link>
+                </DropdownMenuItem>
+                <DropdownMenuSeparator className={menuSeparator} />
                 <div className="flex items-center gap-3 px-3 py-3">
                   <div className="min-w-0 flex-1"><p className="truncate text-sm font-medium">{currentUser?.name || "User"}</p><p className="truncate text-xs text-zinc-500">{currentUser?.email || ""}</p></div>
                 </div>
@@ -557,70 +532,44 @@ console.log(currentUser)
                   </div>
                 )}
 
+                {messages.map((message, index) => (
+                  <div
+                    key={`${message.role}-${index}`}
+                    className={`flex ${message.role === "user" ? "justify-end" : "justify-start"}`}
+                  >
+                    {message.role === "assistant" && (
+                      <div className="mr-3 mt-1 grid size-8 shrink-0 place-items-center rounded-lg bg-white text-zinc-900">
+                        <Workflow size={15} />
+                      </div>
+                    )}
 
+                    <div
+                      className={`max-w-[90%] break-words px-4 py-3 text-sm leading-7 sm:max-w-[80%] ${
+                        message.role === "user"
+                          ? `rounded-2xl rounded-br-md text-white ${darkPanel}`
+                          : "text-zinc-200"
+                      }`}
+                    >
+                      {message.imageUrl && (
+                        <img
+                          src={message.imageUrl}
+                          alt="Attached image"
+                          className="mb-3 max-h-64 rounded-lg object-contain"
+                        />
+                      )}
 
-
-        <div className="text-white">
-  <ReactMarkdown remarkPlugins={[remarkGfm]}>
-    {"**Markdown test**\n\n- First item\n- Second item"}
-  </ReactMarkdown>
-</div>     
-
-{messages.map((message, index) => (
-  <div
-    key={`${message.role}-${index}`}
-    className={`flex ${
-      message.role === "user" ? "justify-end" : "justify-start"
-    }`}
-  >
-    {message.role === "assistant" && (
-      <div className="mr-3 mt-1 grid size-8 shrink-0 place-items-center rounded-lg bg-white text-zinc-900">
-        <Workflow size={15} />
-      </div>
-    )}
-
-    <div
-      className={`max-w-[90%] break-words px-4 py-3 text-sm leading-7 sm:max-w-[80%] ${
-        message.role === "user"
-          ? `rounded-2xl rounded-br-md text-white ${darkPanel}`
-          : "text-zinc-200"
-      }`}
-    >
-      {message.imageUrl && (
-        <img
-          src={message.imageUrl}
-          alt="Attached image"
-          className="mb-3 max-h-64 rounded-lg object-contain"
-        />
-      )}
-
-      {/* {message.role === "assistant" ? (
-        <div className="chat-markdown">
-          <ReactMarkdown remarkPlugins={[remarkGfm]}>
-            {String(message.content ?? "")}
-          </ReactMarkdown>
-        </div>
-      ) : (
-        <p className="whitespace-pre-wrap">
-          {message.content}
-        </p>
-      )} */}
-
-      {message.role === "assistant" ? (
-  <div className="chat-markdown">
-    <ReactMarkdown remarkPlugins={[remarkGfm]}>
-      {normalizeAssistantReply(message.content)}
-    </ReactMarkdown>
-  </div>
-) : (
-  <p className="whitespace-pre-wrap">
-    {message.content}
-  </p>
-)}
-    </div>
-  </div>
-))}
-
+                      {message.role === "assistant" ? (
+                        <div className="chat-markdown">
+                          <ReactMarkdown remarkPlugins={[remarkGfm]} components={mdComponents}>
+                            {normalizeAssistantReply(message.content)}
+                          </ReactMarkdown>
+                        </div>
+                      ) : (
+                        <p className="whitespace-pre-wrap">{message.content}</p>
+                      )}
+                    </div>
+                  </div>
+                ))}
 
                 {pendingApproval && (
                   <div className={`rounded-2xl p-4 ${darkPanel}`}>
