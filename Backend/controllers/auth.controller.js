@@ -96,18 +96,18 @@ export const login = async (req, res) => {
 // }
 
 
-// export const me = async (req, res) => {
-//   try {
-//     const user = req.user
-//     return res.status(200).json({
-//       user
-//     })
+export const me = async (req, res) => {
+  try {
+    const user = req.user
+    return res.status(200).json({
+      user
+    })
     
-//   } catch (error) {
-//     res.status(500).json({message:`me error ${error}`})
+  } catch (error) {
+    res.status(500).json({message:`me error ${error}`})
 
-//   }
-// }
+  }
+}
 
 export const logout = async (req, res) => {
   try {
