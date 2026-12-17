@@ -25,7 +25,7 @@ app.use(cors({
 
 app.use(cookieParser())
 app.use("/api/auth", authRouter)
-app.use("/api/agent",agentRouter)
+app.use("/api/agents",agentRouter)
 app.use("/api/payment",paymentRouter)
 app.use("/api/integration",integrationRouter)
 
