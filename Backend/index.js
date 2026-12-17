@@ -7,7 +7,7 @@ import authRouter from "./routes/auth.routes.js";
 import agentRouter from "./routes/agent.route.js";
 import paymentRouter from "./routes/payment.route.js";
 import integrationRouter from "./routes/integration.route.js"
-
+import agentChatRouter from "./routes/agentChat.routes.js"
 
 
 dotenv.config();
@@ -28,6 +28,7 @@ app.use("/api/auth", authRouter)
 app.use("/api/agents",agentRouter)
 app.use("/api/payment",paymentRouter)
 app.use("/api/integration",integrationRouter)
+app.use("/api/agent-chat", agentChatRouter);
 
 app.get("/", (req, res) => {
   res.send("hello");
