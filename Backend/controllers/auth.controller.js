@@ -27,9 +27,13 @@ export const login = async (req, res) => {
           email: decoded.email,
           profilePicture: decoded.picture
         },
+        // $setOnInsert: {
+        //   firebaseUid: decoded.uid
+        // }
         $setOnInsert: {
-          firebaseUid: decoded.uid
-        }
+  firebaseUid: decoded.uid,
+  credits: 100
+}
       },
       {
         upsert: true,
