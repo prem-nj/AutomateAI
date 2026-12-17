@@ -558,8 +558,6 @@ export default function Home() {
                         />
                       )}
 
- 
-
                       {message.role === "assistant" ? (
                         <div className="chat-markdown">
                           <ReactMarkdown remarkPlugins={[remarkGfm]} components={mdComponents}>
