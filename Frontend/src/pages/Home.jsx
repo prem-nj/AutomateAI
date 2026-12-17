@@ -41,14 +41,25 @@ function getInterrupt(response) {
   return item?.value ?? item;
 }
 
+
 function normalizeAssistantReply(reply) {
-  if (typeof reply === "string") return reply;
   if (reply == null) return "";
-  try {
-    return JSON.stringify(reply, null, 2);
-  } catch {
-    return String(reply);
-  }
+
+  let content =
+    typeof reply === "string"
+      ? reply
+      : JSON.stringify(reply, null, 2);
+
+  // Remove an outer Markdown code fence if the entire
+  // response has accidentally been wrapped in one.
+  content = content.trim();
+
+  content = content.replace(
+    /^```(?:markdown|md)\s*\n([\s\S]*?)\n```$/i,
+    "$1"
+  );
+
+  return content;
 }
 
 export default function Home() {
