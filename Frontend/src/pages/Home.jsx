@@ -16,6 +16,8 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { useDispatch, useSelector } from "react-redux";
 import { clearUser } from "@/redux/userSlice";
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 
 const hideScrollbar =
   "[-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden";
@@ -513,15 +515,50 @@ console.log(currentUser)
                   </div>
                 )}
 
-                {messages.map((message, index) => (
-                  <div key={`${message.role}-${index}`} className={`flex ${message.role === "user" ? "justify-end" : "justify-start"}`}>
-                    {message.role === "assistant" && <div className="mr-3 mt-1 grid size-8 shrink-0 place-items-center rounded-lg bg-white text-zinc-900"><Workflow size={15} /></div>}
-                    <div className={`max-w-[90%] break-words px-4 py-3 text-sm leading-7 sm:max-w-[80%] ${message.role === "user" ? `rounded-2xl rounded-br-md text-white ${darkPanel}` : "text-zinc-200"}`}>
-                      {message.imageUrl && <img src={message.imageUrl} alt="Attached image" className="mb-3 max-h-64 rounded-lg object-contain" />}
-                      <p className="whitespace-pre-wrap">{message.content}</p>
-                    </div>
-                  </div>
-                ))}
+               
+{messages.map((message, index) => (
+  <div
+    key={`${message.role}-${index}`}
+    className={`flex ${
+      message.role === "user" ? "justify-end" : "justify-start"
+    }`}
+  >
+    {message.role === "assistant" && (
+      <div className="mr-3 mt-1 grid size-8 shrink-0 place-items-center rounded-lg bg-white text-zinc-900">
+        <Workflow size={15} />
+      </div>
+    )}
+
+    <div
+      className={`max-w-[90%] break-words px-4 py-3 text-sm leading-7 sm:max-w-[80%] ${
+        message.role === "user"
+          ? `rounded-2xl rounded-br-md text-white ${darkPanel}`
+          : "text-zinc-200"
+      }`}
+    >
+      {message.imageUrl && (
+        <img
+          src={message.imageUrl}
+          alt="Attached image"
+          className="mb-3 max-h-64 rounded-lg object-contain"
+        />
+      )}
+
+      {message.role === "assistant" ? (
+        <div className="chat-markdown">
+          <ReactMarkdown remarkPlugins={[remarkGfm]}>
+            {String(message.content ?? "")}
+          </ReactMarkdown>
+        </div>
+      ) : (
+        <p className="whitespace-pre-wrap">
+          {message.content}
+        </p>
+      )}
+    </div>
+  </div>
+))}
+
 
                 {pendingApproval && (
                   <div className={`rounded-2xl p-4 ${darkPanel}`}>

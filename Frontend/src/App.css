@@ -1,0 +1,31 @@
+.chat-markdown {
+  overflow-wrap: anywhere;
+}
+
+.chat-markdown table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0;
+}
+
+.chat-markdown th,
+.chat-markdown td {
+  border: 1px solid #444;
+  padding: 8px 12px;
+  text-align: left;
+}
+
+.chat-markdown th {
+  background: #292929;
+  font-weight: 600;
+}
+
+.chat-markdown ul,
+.chat-markdown ol {
+  padding-left: 24px;
+  margin: 8px 0;
+}
+
+.chat-markdown p {
+  margin: 8px 0;
+}
