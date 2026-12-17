@@ -526,7 +526,15 @@ console.log(currentUser)
                   </div>
                 )}
 
-               
+
+
+
+        <div className="text-white">
+  <ReactMarkdown remarkPlugins={[remarkGfm]}>
+    {"**Markdown test**\n\n- First item\n- Second item"}
+  </ReactMarkdown>
+</div>     
+
 {messages.map((message, index) => (
   <div
     key={`${message.role}-${index}`}
