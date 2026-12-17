@@ -42,6 +42,27 @@ function getInterrupt(response) {
 }
 
 
+// function normalizeAssistantReply(reply) {
+//   if (reply == null) return "";
+
+//   let content =
+//     typeof reply === "string"
+//       ? reply
+//       : JSON.stringify(reply, null, 2);
+
+//   // Remove an outer Markdown code fence if the entire
+//   // response has accidentally been wrapped in one.
+//   content = content.trim();
+
+//   content = content.replace(
+//     /^```(?:markdown|md)\s*\n([\s\S]*?)\n```$/i,
+//     "$1"
+//   );
+
+//   return content;
+// }
+
+
 function normalizeAssistantReply(reply) {
   if (reply == null) return "";
 
@@ -50,17 +71,24 @@ function normalizeAssistantReply(reply) {
       ? reply
       : JSON.stringify(reply, null, 2);
 
-  // Remove an outer Markdown code fence if the entire
-  // response has accidentally been wrapped in one.
   content = content.trim();
 
+  // Remove outer Markdown code fences.
   content = content.replace(
-    /^```(?:markdown|md)\s*\n([\s\S]*?)\n```$/i,
+    /^```(?:markdown|md)?\s*\n([\s\S]*?)\n```\s*$/i,
     "$1"
   );
 
+  // Decode common escaped Markdown characters.
+  content = content
+    .replace(/\\\*/g, "*")
+    .replace(/\\_/g, "_")
+    .replace(/\\`/g, "`");
+
   return content;
 }
+
+
 
 export default function Home() {
   const navigate = useNavigate();
