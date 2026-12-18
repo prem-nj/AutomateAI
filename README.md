@@ -1,213 +1,122 @@
-# AutomateAI – AI-Powered Workflow Automation Platform
+<div align="center">
 
-\<p align="center">   \<img src="screenshots/automateai-demo.gif" alt="AutomateAI Project Demo" width="100%"> \</p>
+# AutoMate AI
 
-\<p align="center">   \<b>Automate Repetitive Tasks. Work Smarter with AI.\</b> \</p>
+### Your Personal AI Automation Platform
 
-\<p align="center">
-&#x20; An intelligent AI-powered automation platform that executes everyday tasks using AI agents, LangGraph, Groq and Model Context Protocol (MCP).
-\</p>
+Create custom AI agents and automate your everyday tasks: read and send email, manage your calendar and publish to Instagram.
+
+![Demo]<img width="1024" height="576" alt="AutoMate-AI-Demo-under10MB" src="https://github.com/user-attachments/assets/8ed3f428-4ffb-44e7-ba9d-7a88eee7de14" />
+
+
+
+
+
+</div>
 
 ---
 
-## About the Project
+## Overview
 
-AutomateAI is a full-stack AI-powered workflow automation platform that enables users to automate everyday digital tasks using natural language instructions.
-
-The platform integrates Large Language Models (LLMs), LangGraph and MCP to understand user requests, select appropriate tools and execute tasks through external service integrations.
-
-Instead of manually performing repetitive operations across multiple applications, users can interact with AI agents to automate tasks such as email management, calendar scheduling, image analysis and social media publishing.
+Everyday work is spread across many apps: checking email, scheduling events, posting online. **AutoMate AI** brings these into one chat workspace where AI agents do the work for you. Each agent has its own instructions, AI model and set of tools, and you stay in control: emails are shown for your approval before they are sent.
 
 ## Features
 
-- AI-powered intelligent agents.
-- Natural language-based task execution.
-- LangGraph workflow orchestration.
-- Model Context Protocol (MCP) integration.
-- Gmail integration for email automation.
-- Google Calendar event management.
-- AI-powered image analysis.
-- Instagram image publishing.
-- Google OAuth authentication.
-- Modular and extensible architecture.
+- **Custom AI agents**: name an agent, write its instructions, pick an AI model and choose the tools it can use.
+- **Multiple agents, one chat**: keep agents such as an Email Assistant, a Personal AI Assistant and Cricket Live Updates, and switch between them from the chat.
+- **Email automation**: read and summarize unread emails, draft and send emails.
+- **Approval before sending**: the agent drafts the email and waits for you to *Approve & Send* or *Reject*.
+- **Calendar management**: schedule events on Google Calendar.
+- **Instagram automation**: publish a post with an AI-written caption and hashtags.
+- **Web search**: let an agent look up information on the web.
+- **Image analysis**: analyze uploaded images.
+- **Plans**: Starter (free), Pro and Team with credit-based usage.
+
+## Available Agent Tools
+
+| Tool | What it does |
+|------|--------------|
+| Web Search | Search for information on the web |
+| Read Emails | Read and summarize emails |
+| Send Emails | Draft and send emails |
+| Schedule Events | Schedule events on Google Calendar |
+| Analyze Image | Analyze an image |
+| Post on Instagram | Publish a post on Instagram |
+
+## User Workflow
+
+1. **Ask**: tell an agent what you need in plain language.
+2. **Approve**: review the drafted email and approve or reject it.
+3. **Deliver**: once approved, the email arrives in the recipient's inbox.
+4. **Publish**: ask the agent to post an image to Instagram with a generated caption.
+5. **Live**: the post appears on your Instagram profile.
 
 ## Tech Stack
 
-| Technology   | Purpose                      |
-| ------------ | ---------------------------- |
-| React.js     | Frontend development         |
-| Vite         | Frontend build tool          |
-| Node.js      | Backend runtime              |
-| Express.js   | Backend framework            |
-| MongoDB      | Database                     |
-| LangChain    | LLM application development  |
-| LangGraph    | AI agent orchestration       |
-| Groq         | LLM inference                |
-| Gemini API   | AI integration               |
-| MCP          | Tool and service integration |
-| Google OAuth | Authentication               |
-| Tailwind CSS | UI styling                   |
+| Technology | |
+|------------|--|
+| React.js | Frontend |
+| Node.js | Runtime |
+| Express.js | Backend |
+| MongoDB | Database |
+| LangGraph | AI agent orchestration |
+| MCP | Tool and integration protocol |
+| Firebase | Firebase services |
 
-## Architecture
+## Getting Started
 
-```text
-User
- |
- v
-React.js Frontend
- |
- v
-Node.js + Express.js
- |
- v
-LangGraph Agent
- |
- v
-Groq LLM
- |
- v
-Tool Selection
- |
- v
-MCP Integration
- |
- +----------+-----------+-----------+
- |          |           |           |
- v          v           v           v
- Gmail    Calendar   Image AI    Instagram
- |          |           |           |
- +----------+-----------+-----------+
- |
- v
- Tool Execution
- |
- v
- Response to User
-```
-
-## Available Tools
-
-| Tool                    | Description                         |
-| ----------------------- | ----------------------------------- |
-| Current Time            | Retrieves the current date and time |
-| Send Email              | Sends emails through Gmail          |
-| List Emails             | Retrieves email messages            |
-| Read Email              | Reads individual email messages     |
-| Create Calendar Event   | Creates calendar events             |
-| List Calendar Events    | Retrieves scheduled events          |
-| Analyze Image           | Analyzes images using AI            |
-| Publish Instagram Image | Publishes images to Instagram       |
-
-## Project Structure
-
-```text
-AutomateAI/
-├── Frontend/
-│   ├── src/
-│   │   ├── pages/
-│   │   ├── components/
-│   │   └── App.jsx
-│   └── package.json
-│
-├── Backend/
-│   ├── routes/
-│   ├── controllers/
-│   ├── middleware/
-│   ├── MCP/
-│   ├── index.js
-│   └── package.json
-│
-├── .gitignore
-└── README.md
-```
-
-## Installation and Setup
-
-### 1. Clone Repository
+> Replace the placeholders below with your own repository details.
 
 ```bash
-git clone https://github.com/prem-nj/AutomateAI.git
-cd AutomateAI
+# Clone the repository
+git clone https://github.com/<your-username>/<your-repo>.git
+cd <your-repo>
+
+# Install dependencies (adjust folder names to your project structure)
+cd server && npm install
+cd ../client && npm install
 ```
 
-### 2. Install Backend Dependencies
-
-```bash
-cd Backend
-npm install
-```
-
-### 3. Install Frontend Dependencies
-
-```bash
-cd ../Frontend
-npm install
-```
-
-### 4. Configure Environment Variables
-
-Create the required `.env` files and configure your API credentials.
-
-Example:
+Create a `.env` file in the server folder with your own keys, for example:
 
 ```env
-PORT=5000
-MONGODB_URI=your_mongodb_uri
-GROQ_API_KEY=your_groq_api_key
-GEMINI_API_KEY=your_gemini_api_key
-GOOGLE_CLIENT_ID=your_google_client_id
-GOOGLE_CLIENT_SECRET=your_google_client_secret
+# Names are examples. Use the variables your project actually reads.
+MONGODB_URI=
+FIREBASE_CONFIG=
+GOOGLE_CLIENT_ID=
+GOOGLE_CLIENT_SECRET=
+INSTAGRAM_ACCESS_TOKEN=
+LLM_API_KEY=
 ```
 
-Configure additional OAuth and third-party service credentials as required.
-
-**Never upload API keys, passwords or private credentials to GitHub.**
-
-### 5. Start Backend
+Run the app:
 
 ```bash
-cd Backend
-npm run dev
+# Backend
+cd server && npm run dev
+
+# Frontend (new terminal)
+cd client && npm run dev
 ```
 
-### 6. Start Frontend
+## Screenshots
 
-```bash
-cd Frontend
-npm run dev
-```
+| Dashboard | Create an agent |
+|-----------|-----------------|
+| ![Dashboard](docs/dashboard.png) | ![Create agent](docs/create-agent.png) |
 
-Open the local URL provided by Vite.
+| Email approval | Instagram post |
+|----------------|----------------|
+| ![Approval](docs/email-approval.png) | ![Instagram](docs/instagram-post.png) |
 
-## Workflow
+## Live Demo
 
-1. User enters a task using natural language.
-2. Backend receives the request.
-3. LangGraph manages the agent workflow.
-4. Groq LLM interprets the instruction.
-5. The agent selects the appropriate tool.
-6. MCP connects with the relevant external service.
-7. The tool executes the requested operation.
-8. The result is returned to the user.
+[Add your live demo URL here]
 
-## Future Enhancements
+## Contributing
 
-- Drag-and-drop workflow builder.
-- Advanced multi-agent collaboration.
-- More third-party integrations.
-- Scheduled automation.
-- Automation execution history.
-- Workflow monitoring and analytics.
+Contributions, issues and feature requests are welcome. Open an issue or submit a pull request.
 
-## Author
+## License
 
-**Prem Navnath Jadhav**
-
-- GitHub: [prem-nj](https://github.com/prem-nj)
-- LinkedIn: [Prem Navnath Jadhav](https://www.linkedin.com/in/prem-navnath-jadhav/)
-
----
-
-\<p align="center">
-&#x20; \*\*Automate Smarter. Work Faster. Build with AI.\*\*
-\</p>
+Add your license here (for example MIT).
