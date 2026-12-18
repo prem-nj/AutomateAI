@@ -107,7 +107,8 @@ cd client && npm run dev
 
 | Email approval | Instagram post |
 |----------------|----------------|
-| <img src="https://github.com/user-attachments/assets/7e7f197c-a619-482b-8b17-76c469b7ed6f" alt="Email approval" width="100%"> | <img src="https://github.com/user-attachments/assets/8d333b90-4f6b-42af-b369-9e88a52273c2" alt="Instagram post" width="100%"> |
+| <img src="https://github.com/user-attachments/assets/7e7f197c-a619-482b-8b17-76c469b7ed6f" alt="Email approval" width="100%"> | <img src="https://github.com/user-attachments/assets/8d333b90-4f6b-42af-b369-9e88a52273c2" alt="Instagram post" width="100%"> <img width="512" height="254" alt="image" src="https://github.com/user-attachments/assets/f25c9cca-a696-4f87-a995-2df6def95d67" />
+|
 
 
 ## Live Demo
