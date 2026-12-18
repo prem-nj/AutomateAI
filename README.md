@@ -6,7 +6,7 @@
 
 Create custom AI agents and automate your everyday tasks: read and send email, manage your calendar and publish to Instagram.
 
-![Demo]<img width="1024" height="576" alt="AutoMate-AI-Demo-under10MB" src="https://github.com/user-attachments/assets/8ed3f428-4ffb-44e7-ba9d-7a88eee7de14" />
+<img width="1024" height="576" alt="AutoMate-AI-Demo-under10MB" src="https://github.com/user-attachments/assets/8ed3f428-4ffb-44e7-ba9d-7a88eee7de14" />
 
 
 
