@@ -103,11 +103,15 @@ cd client && npm run dev
 
 | Dashboard | Create an agent |
 |-----------|-----------------|
-| ![Dashboard](docs/dashboard.png) | ![Create agent](docs/create-agent.png) |
+| ![Dashboard](<img width="1095" height="526" alt="image" src="https://github.com/user-attachments/assets/1e1de5f6-cfa6-451c-9a12-a5d026ee7acd" />
+) | ![Create agent](<img width="1002" height="490" alt="image" src="https://github.com/user-attachments/assets/fa73cfba-1c45-4be2-b028-5822d35b4fd9" />
+) |
 
 | Email approval | Instagram post |
 |----------------|----------------|
-| ![Approval](docs/email-approval.png) | ![Instagram](docs/instagram-post.png) |
+| ![Approval](<img width="1002" height="490" alt="image" src="https://github.com/user-attachments/assets/7e7f197c-a619-482b-8b17-76c469b7ed6f" />
+) | ![Instagram](<img width="512" height="258" alt="image" src="https://github.com/user-attachments/assets/8d333b90-4f6b-42af-b369-9e88a52273c2" />
+) |
 
 ## Live Demo
 
