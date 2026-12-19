@@ -6,10 +6,7 @@
 
 Create custom AI agents and automate your everyday tasks: read and send email, manage your calendar and publish to Instagram.
 
-https://github.com/user-attachments/assets/00acfe57-b004-4cf1-8090-e995bc3d5551
-
-
-
+https://github.com/user-attachments/assets/5f3f95b4-fbbc-4bcb-8fb5-134c9b1f0a01
 
 
 </div>
